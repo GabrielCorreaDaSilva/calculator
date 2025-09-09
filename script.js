@@ -1,25 +1,52 @@
 const calculatorContainer = document.querySelector('#calculator-container');
 const createKeyboard = (wrapper) => {
-    
-    const operators = document.createElement('div');
-    operators.setAttribute('class', 'operators');
 
-    for(let i = 0; i < 10; i++){
-        const key = document.createElement('button');
-        key.textContent = i;
-        operators.appendChild(key);
-
-        if(i == 0) {
-            const decimal = document.createElement('button');
-            decimal.textContent = '.';
-            const clear = document.createElement('button');
-            clear.textContent = 'C';
-            operators.append(decimal, clear);
+    const createOperators = (wrapper) => {
+        const operators = document.createElement('div');
+        operators.setAttribute('class', 'operators');
+        
+        for(let i = 0; i < 10; i++){
+            const key = document.createElement('button');
+            key.textContent = i;
+            operators.appendChild(key);
+            
+            if(i == 0) {
+                const decimal = document.createElement('button');
+                decimal.textContent = '.';
+                const clear = document.createElement('button');
+                clear.textContent = 'C';
+                operators.append(decimal, clear);
+            }
+            
         }
 
+        return operators;
     }
     
-    wrapper.appendChild(operators);
+    const createOperations = () => {
+        const operations = document.createElement('div');
+        operations.setAttribute('class', 'operations');
+
+        const add = document.createElement('button');
+        add.textContent = '+';
+
+        const subtract = document.createElement('button');
+        subtract.textContent = '-';
+
+        const multiply = document.createElement('button');
+        multiply.textContent = '*';
+
+        const divide = document.createElement('button');
+        divide.textContent = '/';
+
+        operations.append(add, subtract, multiply, divide);
+
+        return operations;
+    }
+
+    wrapper.appendChild(createOperators(wrapper));
+    wrapper.appendChild(createOperations(wrapper));
+
 }
 
 createKeyboard(calculatorContainer);
