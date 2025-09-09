@@ -44,8 +44,14 @@ const createKeyboard = (wrapper) => {
         return operations;
     }
 
-    wrapper.appendChild(createOperators(wrapper));
-    wrapper.appendChild(createOperations(wrapper));
+    const result = document.createElement('button');
+    result.textContent = '=';
+    result.setAttribute('class', 'result');
+
+    wrapper.append(
+        createOperators(wrapper),
+        createOperations(wrapper),
+        result);
 
 }
 

@@ -13,7 +13,8 @@ body{
 #calculator-container {
     display: flex;
     justify-content: center;
-    flex: 0;
+    flex-wrap: wrap;
+    width: 200px;
 }
 
 button {
@@ -33,6 +34,15 @@ button {
 
 .operations {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     width: 50px;
+}
+
+.operations > button {
+    background-color: rgb(61, 12, 12);
+}
+
+.result {
+    flex-basis: 100%;
+    background-color: rgb(27, 19, 1);
 }
