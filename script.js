@@ -1,7 +1,8 @@
-const calculatorContainer = document.querySelector('#calculator-container');
+const add = (a, b) => a + b;
+const subtract = (a, b) => a - b;
+const multiply = (a, b) => a * b;
+const divide = (a, b) => a / b;
 const createKeyboard = (wrapper) => {
-
-
 
     const createOperators = () => {
         const operators = document.createElement('div');
@@ -21,31 +22,31 @@ const createKeyboard = (wrapper) => {
             }
             
         }
-
+        
         return operators;
     }
     
     const createOperations = () => {
         const operations = document.createElement('div');
         operations.setAttribute('class', 'operations');
-
+        
         const add = document.createElement('button');
         add.textContent = '+';
-
+        
         const subtract = document.createElement('button');
         subtract.textContent = '-';
-
+        
         const multiply = document.createElement('button');
         multiply.textContent = '*';
-
+        
         const divide = document.createElement('button');
         divide.textContent = '/';
-
+        
         operations.append(add, subtract, multiply, divide);
-
+        
         return operations;
     }
-
+    
     const display = document.createElement('input');
     display.value = '0';
     display.setAttribute('class', 'display');
@@ -53,14 +54,15 @@ const createKeyboard = (wrapper) => {
     const result = document.createElement('button');
     result.textContent = '=';
     result.setAttribute('class', 'result');
-
+    
     wrapper.append(
         display,
         createOperators(),
         createOperations(),
         result);
-
-}
-
-createKeyboard(calculatorContainer);
+        
+    }
+    
+    const calculatorContainer = document.querySelector('#calculator-container');
+    createKeyboard(calculatorContainer);
 
