@@ -15,6 +15,13 @@ const operate = function(operator, a, b) {
             return divide(a, b);
     }
 }
+
+const updateDisplay = function( a = '', b = '', operator = '') {
+    const display = document.querySelector('.display');
+    const newDisplay = (a || a == 0 ) ? `${a} ${operator} ${b}` : '0'
+    display.value = newDisplay;
+}
+
 const createKeyboard = (wrapper) => {
 
     const createOperators = () => {
@@ -63,6 +70,7 @@ const createKeyboard = (wrapper) => {
     const display = document.createElement('input');
     display.value = '0';
     display.setAttribute('class', 'display');
+    display.setAttribute('readonly', 'readonly')
 
     const result = document.createElement('button');
     result.textContent = '=';
