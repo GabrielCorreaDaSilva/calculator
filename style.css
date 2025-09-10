@@ -24,6 +24,12 @@ button {
     background: black;
 }
 
+.display {
+    flex-basis: 100%;
+    height: 50px;
+    padding-left: 20px;
+}
+
 .operators {
     display: flex;
     flex-direction: row;
