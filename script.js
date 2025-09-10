@@ -1,7 +1,7 @@
 const calculatorContainer = document.querySelector('#calculator-container');
 const createKeyboard = (wrapper) => {
 
-    const createOperators = (wrapper) => {
+    const createOperators = () => {
         const operators = document.createElement('div');
         operators.setAttribute('class', 'operators');
         
@@ -49,8 +49,8 @@ const createKeyboard = (wrapper) => {
     result.setAttribute('class', 'result');
 
     wrapper.append(
-        createOperators(wrapper),
-        createOperations(wrapper),
+        createOperators(),
+        createOperations(),
         result);
 
 }
