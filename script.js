@@ -124,27 +124,29 @@ const createKeyboard = (wrapper) => {
         createOperations(),
         result);
 
-    wrapper.addEventListener('click', function (e) {
-        const key = e.target.textContent;
 
-        if (!isNaN(key)) {
-            return handleNumberClick(e);
-        }
-
-        switch (key) {
-            case '+':
-            case '-':
-            case '*':
-            case '/':
-                return handleOperatorClick(e);
-
-            case '=':
-                return handleResultClick();
-        }
-    });
 
 }
 
 const calculatorContainer = document.querySelector('#calculator-container');
 createKeyboard(calculatorContainer);
+
+calculatorContainer.addEventListener('click', function (e) {
+    const key = e.target.textContent;
+
+    if (!isNaN(key)) {
+        return handleNumberClick(e);
+    }
+
+    switch (key) {
+        case '+':
+        case '-':
+        case '*':
+        case '/':
+            return handleOperatorClick(e);
+
+        case '=':
+            return handleResultClick();
+    }
+});
 
