@@ -1,6 +1,7 @@
 let calculator = {
     inputA: '',
     inputB: '',
+    previousResult: '',
     operator: '',
     activeInput: 'inputA'
 }
@@ -10,14 +11,9 @@ const subtract = (a, b) => a - b;
 const multiply = (a, b) => a * b;
 const divide = (a, b) => a / b;
 
-const handleNumberClick = (e) => {
-    if(calculator.activeInput) {
-        calculator[calculator.activeInput] += e.target.textContent;
-        updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
-    }
-}
+const operate = function(operator, inputA, inputB) {
+    const [a, b] = [parseFloat(inputA), parseFloat(inputB)]
 
-const operate = function(operator, a, b) {
     switch(operator){
         case '+':
             return add(a, b);
@@ -29,6 +25,40 @@ const operate = function(operator, a, b) {
             return divide(a, b);
     }
 }
+
+const finilizeOperation = () => {
+    calculator.previousResult = '' + operate(calculator.operator, calculator.inputA, calculator.inputB);
+    updateDisplay(calculator.previousResult);
+    Object.assign(calculator, {inputA: calculator.previousResult, inputB: '', operator: '', activeInput: 'inputA'});
+    console.log(calculator);
+}
+
+const handleNumberClick = (e) => {
+    calculator[calculator.activeInput] && calculator.inputA != calculator.previousResult ?     
+    calculator[calculator.activeInput] += e.target.textContent :
+    [calculator[calculator.activeInput], previousResult] = [e.target.textContent, ''];
+    updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
+}
+    
+
+
+const handleResultClick = () => {
+    if(calculator.inputA && calculator.inputB && calculator.operator) {
+        finilizeOperation();
+    } 
+    else if (calculator.inputA && !calculator.inputB && calculator.operator) {
+        calculator.inputB = calculator.inputA;
+        finilizeOperation();
+    }
+}
+
+const handleOperatorClick = (e) => {
+    const key = e.target.textContent;
+    calculator.operator = key;
+    calculator.activeInput = 'inputB';
+    updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);  
+}
+
 
 const updateDisplay = function( a = '', b = '', operator = '') {
     const display = document.querySelector('.calculator-display');
@@ -102,6 +132,14 @@ const createKeyboard = (wrapper) => {
 
             if(!isNaN(key)) {
                 return handleNumberClick(e);
+            }
+
+            if(key == '=') {
+                return handleResultClick();
+            }
+
+            else {
+                return handleOperatorClick(e);
             }
 
         });
