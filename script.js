@@ -1,7 +1,21 @@
+let calculator = {
+    inputA: '',
+    inputB: '',
+    operator: '',
+    activeInput: 'inputA'
+}
+
 const add = (a, b) => a + b;
 const subtract = (a, b) => a - b;
 const multiply = (a, b) => a * b;
 const divide = (a, b) => a / b;
+
+const handleNumberClick = (e) => {
+    if(calculator.activeInput) {
+        calculator[calculator.activeInput] += e.target.textContent;
+        updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
+    }
+}
 
 const operate = function(operator, a, b) {
     switch(operator){
@@ -21,6 +35,7 @@ const updateDisplay = function( a = '', b = '', operator = '') {
     const newDisplay = (a || a == 0 ) ? `${a} ${operator} ${b}` : '0'
     display.value = newDisplay;
 }
+
 
 const createKeyboard = (wrapper) => {
 
@@ -82,6 +97,15 @@ const createKeyboard = (wrapper) => {
         createOperations(),
         result);
         
+        wrapper.addEventListener('click', function(e) {
+            const key = e.target.textContent;
+
+            if(!isNaN(key)) {
+                return handleNumberClick(e);
+            }
+
+        });
+
     }
     
     const calculatorContainer = document.querySelector('#calculator-container');
