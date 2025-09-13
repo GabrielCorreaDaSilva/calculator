@@ -57,6 +57,11 @@ const handleOperatorClick = (e) => {
     updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
 }
 
+const handleClearClick = () => {
+    updateDisplay('0');
+    Object.assign(calculator, { inputA: '', inputB: '', operator: '', activeInput: 'inputA' });
+}
+
 
 const updateDisplay = function (a = '', b = '', operator = '') {
     const display = document.querySelector('.calculator-display');
@@ -123,9 +128,6 @@ const createKeyboard = (wrapper) => {
         createOperators(),
         createOperations(),
         result);
-
-
-
 }
 
 const calculatorContainer = document.querySelector('#calculator-container');
@@ -147,6 +149,9 @@ calculatorContainer.addEventListener('click', function (e) {
 
         case '=':
             return handleResultClick();
+
+        case 'C':
+            return handleClearClick();
     }
 });
 
