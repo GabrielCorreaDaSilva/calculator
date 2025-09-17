@@ -44,11 +44,16 @@ button {
     width: 50px;
 }
 
-.operations > button {
+.operations > button, .backspace {
     background-color: rgb(61, 12, 12);
 }
 
+.bottom-row {
+    display: flex;
+    width: 200px;
+}
+
 .result {
-    flex-basis: 100%;
+    flex-basis: 75%;
     background-color: rgb(27, 19, 1);
 }

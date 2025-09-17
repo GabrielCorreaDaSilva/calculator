@@ -36,13 +36,14 @@ const handleNumberClick = (e) => {
     (calculator[calculator.activeInput] != '0' && calculator.inputA != calculator.previousResult) ?
         calculator[calculator.activeInput] += e.target.textContent :
         [calculator[calculator.activeInput], previousResult] = [e.target.textContent, ''];
-    updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
+    refresh();
 }
 
 const handleDecimalClick = () => {
     const activeInputValue = calculator[calculator.activeInput].split('');
     if(!activeInputValue.includes('.')) {
         calculator[calculator.activeInput] += '.';
+        refresh();
     }
 }
 
@@ -60,7 +61,7 @@ const handleOperatorClick = (e) => {
     const key = e.target.textContent;
     calculator.operator = key;
     calculator.activeInput = 'inputB';
-    updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
+    refresh();
 }
 
 const handleClearClick = () => {
@@ -68,11 +69,23 @@ const handleClearClick = () => {
     Object.assign(calculator, { inputA: '0', inputB: '', operator: '', activeInput: 'inputA', previousResult: ''});
 }
 
+const handleBackspaceClick = () => {
+    if(calculator[calculator.activeInput] && calculator[calculator.activeInput] != '0') {
+        calculator[calculator.activeInput] = calculator[calculator.activeInput].slice(0, -1) || '0';
+        refresh();
+    }
+        
+}
+
 
 const updateDisplay = function (a = '0', b = '', operator = '') {
     const display = document.querySelector('.calculator-display');
     const newDisplay = (a || a == 0) ? `${a} ${operator} ${b}` : '0'
     display.value = newDisplay;
+}
+
+const refresh = () => {
+    updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
 }
 
 const createKeyboard = (wrapper) => {
@@ -125,15 +138,25 @@ const createKeyboard = (wrapper) => {
     display.setAttribute('class', 'calculator-display');
     display.setAttribute('readonly', 'readonly')
 
+    const bottomRow = document.createElement('div');
+    bottomRow.setAttribute('class', 'bottom-row');
+
     const result = document.createElement('button');
     result.textContent = '=';
     result.setAttribute('class', 'result');
+
+    const backspace = document.createElement('button');
+    backspace.textContent = '<-';
+    backspace.setAttribute('class', 'backspace');
+
+    bottomRow.append(result, backspace);
 
     wrapper.append(
         display,
         createOperators(),
         createOperations(),
-        result);
+        bottomRow
+    );
 }
 
 const calculatorContainer = document.querySelector('#calculator-container');
@@ -160,6 +183,10 @@ calculatorContainer.addEventListener('click', function (e) {
             return handleResultClick();
         case '.':
             return handleDecimalClick();
+        case '<-':
+            return handleBackspaceClick();
     }
 });
+
+
 
