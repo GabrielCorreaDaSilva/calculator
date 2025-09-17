@@ -33,9 +33,10 @@ const finilizeOperation = () => {
 }
 
 const handleNumberClick = (e) => {
+    const key = e.type == 'click' ? e.target.textContent : e.key;
     (calculator[calculator.activeInput] != '0' && calculator.inputA != calculator.previousResult) ?
-        calculator[calculator.activeInput] += e.target.textContent :
-        [calculator[calculator.activeInput], previousResult] = [e.target.textContent, ''];
+        calculator[calculator.activeInput] += key :
+        [calculator[calculator.activeInput], previousResult] = [key, ''];
     refresh();
 }
 
@@ -58,9 +59,10 @@ const handleResultClick = () => {
 }
 
 const handleOperatorClick = (e) => {
-    const key = e.target.textContent;
+    const key = e.type == 'click' ? e.target.textContent : e.key;
     calculator.operator = key;
     calculator.activeInput = 'inputB';
+    calculator.previousResult = '';
     refresh();
 }
 
@@ -188,5 +190,30 @@ calculatorContainer.addEventListener('click', function (e) {
     }
 });
 
+document.addEventListener('keydown', (e) => {
+  const keyPressed = e.key;
+    console.log(keyPressed);
+    if(!isFinite(calculator.previousResult) || keyPressed    == 'Delete') {
+        return handleClearClick();
+    }
 
+    if (!isNaN(keyPressed)) {
+        return handleNumberClick(e);
+    }
+
+    switch (keyPressed) {
+        case '+':
+        case '-':
+        case '*':
+        case '/':
+            return handleOperatorClick(e);
+        case 'Enter':
+            return handleResultClick();
+        case '.':
+            return handleDecimalClick();
+        case 'Backspace':
+            return handleBackspaceClick();
+    }
+  console.log('Key pressed:', e.key);
+});    
 
