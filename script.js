@@ -40,6 +40,15 @@ const handleNumberClick = (e) => {
     updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
 }
 
+const handleDecimalClick = () => {
+    const activeInputValue = calculator[calculator.activeInput].split('');
+    if(!activeInputValue.includes('.')) {
+        calculator[calculator.activeInput] ? 
+        calculator[calculator.activeInput] += '.' : 
+        calculator[calculator.activeInput] = '0.';
+    }
+}
+
 const handleResultClick = () => {
     if (calculator.inputA && calculator.inputB && calculator.operator) {
         finilizeOperation();
@@ -152,6 +161,8 @@ calculatorContainer.addEventListener('click', function (e) {
 
         case 'C':
             return handleClearClick();
+        case '.':
+            return handleDecimalClick();
     }
 });
 
