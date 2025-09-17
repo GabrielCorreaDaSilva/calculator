@@ -1,5 +1,5 @@
 let calculator = {
-    inputA: '',
+    inputA: '0',
     inputB: '',
     previousResult: '',
     operator: '',
@@ -9,7 +9,7 @@ let calculator = {
 const add = (a, b) => a + b;
 const subtract = (a, b) => a - b;
 const multiply = (a, b) => a * b;
-const divide = (a, b) => a / b;
+const divide = (a, b) => a / b || 'ERROR!';
 
 const operate = function (operator, inputA, inputB) {
     const [a, b] = [parseFloat(inputA), parseFloat(inputB)]
@@ -30,11 +30,10 @@ const finilizeOperation = () => {
     calculator.previousResult = '' + operate(calculator.operator, calculator.inputA, calculator.inputB);
     updateDisplay(calculator.previousResult);
     Object.assign(calculator, { inputA: calculator.previousResult, inputB: '', operator: '', activeInput: 'inputA' });
-    console.log(calculator);
 }
 
 const handleNumberClick = (e) => {
-    (calculator[calculator.activeInput] && calculator.inputA != calculator.previousResult) ?
+    (calculator[calculator.activeInput] != '0' && calculator.inputA != calculator.previousResult) ?
         calculator[calculator.activeInput] += e.target.textContent :
         [calculator[calculator.activeInput], previousResult] = [e.target.textContent, ''];
     updateDisplay(calculator.inputA, calculator.inputB, calculator.operator);
@@ -43,9 +42,7 @@ const handleNumberClick = (e) => {
 const handleDecimalClick = () => {
     const activeInputValue = calculator[calculator.activeInput].split('');
     if(!activeInputValue.includes('.')) {
-        calculator[calculator.activeInput] ? 
-        calculator[calculator.activeInput] += '.' : 
-        calculator[calculator.activeInput] = '0.';
+        calculator[calculator.activeInput] += '.';
     }
 }
 
@@ -67,12 +64,12 @@ const handleOperatorClick = (e) => {
 }
 
 const handleClearClick = () => {
-    updateDisplay('0');
-    Object.assign(calculator, { inputA: '', inputB: '', operator: '', activeInput: 'inputA' });
+    updateDisplay();
+    Object.assign(calculator, { inputA: '0', inputB: '', operator: '', activeInput: 'inputA', previousResult: ''});
 }
 
 
-const updateDisplay = function (a = '', b = '', operator = '') {
+const updateDisplay = function (a = '0', b = '', operator = '') {
     const display = document.querySelector('.calculator-display');
     const newDisplay = (a || a == 0) ? `${a} ${operator} ${b}` : '0'
     display.value = newDisplay;
@@ -145,6 +142,10 @@ createKeyboard(calculatorContainer);
 calculatorContainer.addEventListener('click', function (e) {
     const key = e.target.textContent;
 
+    if(!isFinite(calculator.previousResult) || key == 'C') {
+        return handleClearClick();
+    }
+
     if (!isNaN(key)) {
         return handleNumberClick(e);
     }
@@ -155,12 +156,8 @@ calculatorContainer.addEventListener('click', function (e) {
         case '*':
         case '/':
             return handleOperatorClick(e);
-
         case '=':
             return handleResultClick();
-
-        case 'C':
-            return handleClearClick();
         case '.':
             return handleDecimalClick();
     }
